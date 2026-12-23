@@ -106,11 +106,14 @@
     .stat span { color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
     .hero-car {
       position: absolute; z-index: 1; right: 5%; top: 54%;
-      width: min(58vw, 700px); height: auto; overflow: visible;
+      width: min(58vw, 700px); aspect-ratio: 16 / 9;
       transform: translateY(-50%) rotate(-4deg);
-      filter: drop-shadow(0 26px 35px rgba(0,0,0,.72)) drop-shadow(0 0 42px rgba(40,211,198,.16));
+      background: url("https://ioannplanset-crypto.github.io/ioann-portfolio/Pasted%20Image.png") center / 100% 100% no-repeat;
+      clip-path: polygon(30% 13%, 68% 14%, 71% 21%, 77% 23%, 82% 30%, 87% 38%, 92% 50%, 95% 66%, 94% 82%, 90% 88%, 84% 88%, 82% 93%, 18% 93%, 16% 88%, 10% 87%, 7% 81%, 7% 62%, 9% 48%, 14% 36%, 18% 30%, 23% 24%, 29% 21%);
+      filter: hue-rotate(105deg) saturate(1.22) contrast(1.06) drop-shadow(0 26px 35px rgba(0,0,0,.72)) drop-shadow(0 0 42px rgba(40,211,198,.2));
       pointer-events: none;
     }
+    .hero-car-vector { display: none; }
     .hero-car .tire { fill: url(#tire); stroke: #68757b; stroke-width: 2; }
     .hero-car .body { fill: url(#paint); stroke: #d3f0ef; stroke-width: 2; }
     .hero-car .glass { fill: url(#glass); stroke: #b5e8e4; stroke-width: 2; }
@@ -250,7 +253,7 @@
           <div class="stat"><strong>Впереди</strong><span>стоматология</span></div>
         </div>
       </div>
-      <svg class="hero-car" viewBox="0 0 800 440" role="img" aria-label="Гоночный Mercedes-AMG GT3, вид спереди">
+      <svg class="hero-car-vector" viewBox="0 0 800 440" aria-hidden="true">
         <defs>
           <linearGradient id="paint" x1=".15" y1="0" x2=".8" y2="1">
             <stop stop-color="#e0e9e9"/>
@@ -317,6 +320,7 @@
         <path d="m300 112 100 8 100-8-16 39-84 7-84-7z" fill="#53676f" opacity=".62"/>
         <path d="m270 340 30 8m230-8-30 8" stroke="#37d8cb" stroke-width="5" stroke-linecap="round"/>
       </svg>
+      <div class="hero-car" role="img" aria-label="Фотография Mercedes-AMG GT3 спереди"></div>
     </section>
 
     <section id="about">
