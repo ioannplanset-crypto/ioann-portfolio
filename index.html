@@ -112,7 +112,6 @@
       pointer-events: none;
     }
     .hero-car-vector { display: none; }
-    .hero-car .car-photo { filter: hue-rotate(105deg) saturate(1.22) contrast(1.06); }
 
     section { padding: 100px 0; scroll-margin-top: 28px; }
     .section-head { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: start; margin-bottom: 42px; }
@@ -314,15 +313,38 @@
         <path d="m300 112 100 8 100-8-16 39-84 7-84-7z" fill="#53676f" opacity=".62"/>
         <path d="m270 340 30 8m230-8-30 8" stroke="#37d8cb" stroke-width="5" stroke-linecap="round"/>
       </svg>
-      <svg class="hero-car" viewBox="0 0 480 270" role="img" aria-label="Фотография Mercedes-AMG GT3 спереди">
+      <svg class="hero-car" viewBox="0 0 480 270" role="img" aria-label="Рисованная иллюстрация Mercedes-AMG GT3 спереди">
         <defs>
+          <linearGradient id="gt3-ink" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#ff7f91"/>
+            <stop offset=".55" stop-color="#fc3857"/>
+            <stop offset="1" stop-color="#52ddd0"/>
+          </linearGradient>
+          <filter id="gt3-drawing" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceGraphic" stdDeviation=".35" result="soft"/>
+            <feColorMatrix in="soft" type="hueRotate" values="105" result="tinted"/>
+            <feComponentTransfer in="tinted" result="painted">
+              <feFuncR type="discrete" tableValues=".03 .12 .24 .39 .57 .76 .95"/>
+              <feFuncG type="discrete" tableValues=".04 .12 .23 .37 .55 .75 .94"/>
+              <feFuncB type="discrete" tableValues=".06 .14 .26 .41 .60 .79 .97"/>
+            </feComponentTransfer>
+            <feColorMatrix in="tinted" type="saturate" values="0" result="gray"/>
+            <feConvolveMatrix in="gray" order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true" result="edges"/>
+            <feComponentTransfer in="edges" result="ink">
+              <feFuncR type="table" tableValues="1 1 .8 .15 0"/>
+              <feFuncG type="table" tableValues="1 1 .8 .15 0"/>
+              <feFuncB type="table" tableValues="1 1 .8 .15 0"/>
+            </feComponentTransfer>
+            <feBlend in="painted" in2="ink" mode="multiply"/>
+          </filter>
           <clipPath id="gt3-outline">
             <path d="M158 46 C199 41 281 42 314 46 C322 50 328 57 333 65 C339 70 344 75 348 81 C371 83 393 94 409 111 C425 129 436 154 444 179 C449 197 451 213 451 225 C450 236 442 243 430 244 L405 242 L397 249 L82 249 L74 243 L48 242 C39 241 34 236 33 227 L34 203 C34 182 38 160 45 141 C52 122 63 106 78 94 C91 84 104 78 118 75 C126 64 140 54 158 46 Z"/>
             <path d="M108 72 C114 68 122 67 129 70 L139 75 L135 81 C128 83 119 81 113 78 Z"/>
             <path d="M342 73 C350 69 360 70 368 74 L376 78 L371 84 C363 84 352 82 347 79 Z"/>
           </clipPath>
         </defs>
-        <image class="car-photo" href="https://ioannplanset-crypto.github.io/ioann-portfolio/Pasted%20Image.png" x="0" y="0" width="480" height="270" preserveAspectRatio="none" clip-path="url(#gt3-outline)"/>
+        <image href="https://ioannplanset-crypto.github.io/ioann-portfolio/Pasted%20Image.png" x="0" y="0" width="480" height="270" preserveAspectRatio="none" clip-path="url(#gt3-outline)" filter="url(#gt3-drawing)"/>
+        <path d="M158 46 C199 41 281 42 314 46 C322 50 328 57 333 65 C339 70 344 75 348 81 C371 83 393 94 409 111 C425 129 436 154 444 179 C449 197 451 213 451 225 C450 236 442 243 430 244 L405 242 L397 249 L82 249 L74 243 L48 242 C39 241 34 236 33 227 L34 203 C34 182 38 160 45 141 C52 122 63 106 78 94 C91 84 104 78 118 75 C126 64 140 54 158 46 Z" fill="none" stroke="url(#gt3-ink)" stroke-width="2" stroke-linejoin="round" opacity=".92"/>
       </svg>
     </section>
 
