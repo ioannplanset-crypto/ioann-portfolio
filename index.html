@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Иоанн, 18 лет. Увлекаюсь симрейсингом и готовлюсь поступать на стоматолога.">
+  <title>Иоанн — скорость и точность</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b090b;
+      --panel: #151013;
+      --white: #fff5f3;
+      --muted: #b4a5a7;
+      --red: #fa354f;
+      --rose: #ff8b9b;
+      --line: rgba(255,231,233,.13);
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 12%, rgba(144,17,43,.22), transparent 34rem),
+        radial-gradient(ellipse at 8% 82%, rgba(102,36,65,.1), transparent 32rem),
+        var(--bg);
+      color: var(--white);
+      font: 16px/1.6 "Segoe UI", Arial, sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 3;
+      border-bottom: 1px solid var(--line);
+      background: rgba(9,9,9,.72);
+      backdrop-filter: blur(14px);
+    }
+    .nav { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px; text-decoration: none;
+      font-size: 15px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
+    }
+    .brand-mark {
+      display: grid; place-items: center; width: 31px; height: 31px;
+      border: 1px solid rgba(255,255,255,.3); border-radius: 50%; color: var(--red);
+      font-size: 13px; box-shadow: 0 0 18px rgba(243,38,61,.2);
+    }
+    nav { display: flex; gap: 32px; }
+    nav a { color: #c9c4c2; text-decoration: none; font-size: 13px; transition: color .2s ease; }
+    nav a:hover { color: var(--red); }
+
+    .hero {
+      min-height: 740px; display: flex; align-items: center; overflow: hidden; position: relative;
+      padding: 130px 0 80px; border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, #0b090b 0%, rgba(11,9,11,.96) 37%, rgba(11,9,11,.28) 100%),
+        radial-gradient(ellipse at 78% 50%, rgba(232,28,66,.3), transparent 40%),
+        radial-gradient(ellipse at 69% 24%, rgba(255,130,142,.1), transparent 35%),
+        repeating-linear-gradient(169deg, transparent 0 70px, rgba(255,255,255,.018) 71px 72px);
+    }
+    .hero::after {
+      content: ""; position: absolute; z-index: 0; right: -12%; top: 21%; width: 68%; height: 58%;
+      border: 1px solid rgba(255,255,255,.12); border-radius: 50%; transform: rotate(-17deg);
+      box-shadow: 0 0 0 30px rgba(255,255,255,.018), 0 0 0 60px rgba(255,255,255,.012);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 2; }
+    .eyebrow, .section-tag { color: var(--red); text-transform: uppercase; letter-spacing: .19em; font-size: 11px; font-weight: 800; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; }
+    .eyebrow::before { content: ""; width: 31px; height: 1px; background: var(--red); }
+    h1 {
+      max-width: 720px; margin: 0; font-size: clamp(58px, 9.2vw, 112px);
+      line-height: .91; letter-spacing: -.075em; font-weight: 850; text-transform: uppercase;
+    }
+    h1 span {
+      display: block;
+      color: transparent;
+      background: linear-gradient(100deg, #fff5f3 4%, #ff9ca8 46%, #fa354f 91%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-stroke: 0;
+      filter: drop-shadow(0 8px 25px rgba(243,38,61,.16));
+    }
+    .hero-copy { max-width: 490px; margin: 26px 0 0; color: #b7b0ae; font-size: 17px; }
+    .hero-copy strong { color: var(--white); font-weight: 650; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button {
+      display: inline-flex; justify-content: center; align-items: center; min-height: 49px;
+      padding: 0 21px; border: 1px solid var(--line); border-radius: 3px; text-decoration: none;
+      font-size: 13px; font-weight: 750; transition: .2s ease;
+    }
+    .button.primary {
+      border-color: var(--red); background: linear-gradient(120deg, #ff6577, #f32d4b 47%, #a91035);
+      box-shadow: 0 8px 28px rgba(204,16,39,.26), inset 0 1px rgba(255,255,255,.3);
+    }
+    .button.primary:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(204,16,39,.4); }
+    .button.secondary { background: rgba(255,255,255,.035); }
+    .button.secondary:hover { border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.08); }
+    .hero-stats { display: flex; gap: 42px; margin-top: 58px; padding-top: 22px; border-top: 1px solid var(--line); width: fit-content; }
+    .stat strong { display: block; font-size: 23px; line-height: 1.1; letter-spacing: -.04em; }
+    .stat span { color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .hero-car {
+      position: absolute; z-index: 1; right: 5%; top: 54%;
+      width: min(58vw, 700px); height: auto; overflow: visible;
+      transform: translateY(-50%) rotate(-4deg);
+      filter: drop-shadow(0 26px 35px rgba(0,0,0,.72)) drop-shadow(0 0 42px rgba(40,211,198,.16));
+      pointer-events: none;
+    }
+    .hero-car .tire { fill: url(#tire); stroke: #68757b; stroke-width: 2; }
+    .hero-car .body { fill: url(#paint); stroke: #d3f0ef; stroke-width: 2; }
+    .hero-car .glass { fill: url(#glass); stroke: #b5e8e4; stroke-width: 2; }
+    .hero-car .trim { fill: url(#carbon); stroke: #647a80; stroke-width: 2; }
+    .hero-car .highlight { fill: none; stroke: #e4ffff; stroke-width: 3; opacity: .68; }
+
+    section { padding: 100px 0; scroll-margin-top: 28px; }
+    .section-head { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: start; margin-bottom: 42px; }
+    .section-tag { margin: 8px 0 0; }
+    h2 { max-width: 760px; margin: 0; font-size: clamp(34px, 5vw, 58px); line-height: 1.02; letter-spacing: -.055em; text-transform: uppercase; }
+    h2 em {
+      color: transparent;
+      background: linear-gradient(100deg, #ff9aa7, #f53a58 70%, #e97986);
+      background-clip: text;
+      -webkit-background-clip: text;
+      font-style: normal;
+    }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px; }
+    .glass-card {
+      position: relative; overflow: hidden; padding: 34px; border: 1px solid rgba(255,255,255,.12);
+      border-radius: 5px;
+      background:
+        radial-gradient(ellipse at 100% 0, rgba(191,35,72,.09), transparent 45%),
+        linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.012) 48%), var(--panel);
+      box-shadow: inset 0 1px rgba(255,255,255,.07), 0 18px 50px rgba(0,0,0,.18);
+    }
+    .glass-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, var(--red), transparent 68%); opacity: .8; }
+    .about-main p { max-width: 650px; color: #b9b2b0; font-size: 17px; }
+    .about-main p + p { margin-top: 14px; }
+    .about-main .big-line { color: var(--white); font-size: 24px; line-height: 1.35; letter-spacing: -.03em; }
+    .fact { display: flex; justify-content: space-between; gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .fact:last-child { border-bottom: 0; }
+    .fact span { color: var(--muted); font-size: 13px; }
+    .fact strong { text-align: right; font-size: 14px; }
+
+    .interests { background: linear-gradient(180deg, transparent, rgba(255,255,255,.018), transparent); }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .interest-card { min-height: 290px; }
+    .card-index { color: var(--red); font: 800 11px "Segoe UI", Arial, sans-serif; letter-spacing: .16em; }
+    .icon {
+      display: grid; place-items: center; width: 52px; height: 52px; margin: 27px 0 20px;
+      border: 1px solid rgba(243,38,61,.42); border-radius: 50%; color: var(--red);
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.17), transparent 70%), rgba(243,38,61,.12);
+      box-shadow: inset 0 1px rgba(255,255,255,.16), 0 0 25px rgba(243,38,61,.13);
+    }
+    .icon svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    h3 { margin: 0 0 9px; font-size: 25px; line-height: 1.2; letter-spacing: -.04em; }
+    .interest-card p { max-width: 460px; margin: 0; color: var(--muted); }
+    .track-strip { display: flex; align-items: center; gap: 16px; margin-top: 24px; color: #d3cecc; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .track-strip::before { content: ""; width: 40px; height: 1px; background: var(--red); }
+    .roadmap {
+      display: grid; grid-template-columns: 1fr 50px 1fr; align-items: center; gap: 20px; padding: 38px;
+      border: 1px solid rgba(255,255,255,.12); border-radius: 5px;
+      background: radial-gradient(ellipse at 100% 0, rgba(235,37,76,.2), transparent 50%), linear-gradient(140deg, rgba(255,255,255,.07), transparent 65%), #151013;
+      box-shadow: inset 0 1px rgba(255,255,255,.08);
+    }
+    .roadmap-block small { color: var(--red); text-transform: uppercase; letter-spacing: .18em; font-weight: 800; font-size: 10px; }
+    .roadmap-block h3 { margin: 10px 0 8px; }
+    .roadmap-block p { max-width: 360px; margin: 0; color: var(--muted); font-size: 14px; }
+    .roadmap-arrow { color: var(--red); text-align: center; font-size: 27px; }
+    .end-card {
+      display: flex; align-items: end; justify-content: space-between; gap: 28px; padding: 52px;
+      border: 1px solid rgba(255,255,255,.14); border-radius: 5px;
+      background: linear-gradient(115deg, rgba(7,7,7,.1), rgba(7,7,7,.72)), radial-gradient(ellipse at 82% 50%, rgba(248,44,77,.4), transparent 45%), radial-gradient(ellipse at 67% 12%, rgba(255,145,145,.13), transparent 40%), #1a1014;
+      box-shadow: inset 0 1px rgba(255,255,255,.1), 0 22px 65px rgba(0,0,0,.28);
+    }
+    .end-card h2 { max-width: 670px; }
+    .end-card p { margin: 16px 0 0; color: #b9b2b0; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 32px; color: #898381; font-size: 12px; }
+    .foot { display: flex; justify-content: space-between; gap: 16px; }
+    .foot strong { color: #ddd7d5; letter-spacing: .12em; text-transform: uppercase; }
+
+    @media (max-width: 800px) {
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      .nav { min-height: 66px; }
+      nav { gap: 17px; }
+      nav a { font-size: 12px; }
+      .hero { min-height: 680px; }
+      .hero-car { right: -10%; top: 66%; width: 90vw; opacity: .68; }
+      .hero::after { right: -50%; top: 37%; width: 100%; }
+      .section-head { grid-template-columns: 130px 1fr; }
+      section { padding: 78px 0; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 36px); }
+      .nav { align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; padding: 11px 0; }
+      nav { width: 100%; justify-content: space-between; gap: 8px; }
+      nav a { font-size: 11px; }
+      .hero { min-height: 730px; padding-top: 150px; }
+      h1 { font-size: clamp(58px, 17vw, 84px); }
+      .hero-copy { max-width: 380px; font-size: 15px; }
+      .hero-car { top: 76%; right: -8%; width: 110vw; opacity: .42; }
+      .hero-stats { gap: 25px; margin-top: 43px; }
+      .stat strong { font-size: 20px; }
+      section { padding: 66px 0; }
+      .section-head { grid-template-columns: 1fr; gap: 10px; margin-bottom: 28px; }
+      .section-tag { margin: 0; }
+      .about-grid, .cards { grid-template-columns: 1fr; }
+      .glass-card { padding: 26px; }
+      .interest-card { min-height: 0; }
+      .roadmap { grid-template-columns: 1fr; gap: 16px; padding: 28px; }
+      .roadmap-arrow { transform: rotate(90deg); }
+      .end-card { align-items: flex-start; flex-direction: column; padding: 30px 25px; }
+      .foot { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Иоанн — на главную"><span class="brand-mark">J</span>Иоанн</a>
+      <nav aria-label="Главная навигация">
+        <a href="#about">Обо мне</a>
+        <a href="#interests">Мои интересы</a>
+        <a href="#future">Мой путь</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">18 лет · скорость и точность</p>
+        <h1>Иоанн<span>на старте.</span></h1>
+        <p class="hero-copy">Люблю гонки и симрейсинг. Впереди — новая трасса: <strong>поступление на стоматолога.</strong></p>
+        <div class="buttons">
+          <a class="button primary" href="#interests">Что меня зажигает <span aria-hidden="true">&nbsp;↘</span></a>
+          <a class="button secondary" href="#future">Мой следующий поворот</a>
+        </div>
+        <div class="hero-stats" aria-label="Коротко обо мне">
+          <div class="stat"><strong>18</strong><span>лет</span></div>
+          <div class="stat"><strong>Сим</strong><span>моя трасса</span></div>
+          <div class="stat"><strong>Впереди</strong><span>стоматология</span></div>
+        </div>
+      </div>
+      <svg class="hero-car" viewBox="0 0 800 440" role="img" aria-label="Гоночный Mercedes-AMG GT3, вид спереди">
+        <defs>
+          <linearGradient id="paint" x1=".15" y1="0" x2=".8" y2="1">
+            <stop stop-color="#e0e9e9"/>
+            <stop offset=".25" stop-color="#96a9ad"/>
+            <stop offset=".58" stop-color="#566970"/>
+            <stop offset="1" stop-color="#202b31"/>
+          </linearGradient>
+          <linearGradient id="carbon" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#48565b"/>
+            <stop offset=".5" stop-color="#101619"/>
+            <stop offset="1" stop-color="#303a40"/>
+          </linearGradient>
+          <linearGradient id="tire" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#485257"/>
+            <stop offset=".45" stop-color="#090c0e"/>
+            <stop offset="1" stop-color="#69777b"/>
+          </linearGradient>
+          <radialGradient id="rim">
+            <stop stop-color="#ebffff"/>
+            <stop offset=".2" stop-color="#43d8cd"/>
+            <stop offset=".27" stop-color="#1b292d"/>
+            <stop offset=".72" stop-color="#141a1d"/>
+            <stop offset="1" stop-color="#9eb1b4"/>
+          </radialGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#a8d7dc"/>
+            <stop offset=".4" stop-color="#263d48"/>
+            <stop offset="1" stop-color="#10171c"/>
+          </linearGradient>
+          <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#b8fff6"/>
+            <stop offset=".4" stop-color="#32d4c6"/>
+            <stop offset="1" stop-color="#148b91"/>
+          </linearGradient>
+          <filter id="soft-glow" x="-30%" y="-50%" width="160%" height="200%">
+            <feGaussianBlur stdDeviation="17"/>
+          </filter>
+        </defs>
+        <ellipse cx="400" cy="386" rx="300" ry="35" fill="#16cfc2" opacity=".16" filter="url(#soft-glow)"/>
+        <path class="trim" d="m160 164-37-16-13 7 4 23 44 14zm480 0 37-16 13 7-4 23-44 14z"/>
+        <path class="tire" d="M113 234q-18 29-13 81l25 31 34-4 17-75-18-49z"/>
+        <path class="tire" d="M687 234q18 29 13 81l-25 31-34-4-17-75 18-49z"/>
+        <ellipse cx="137" cy="296" rx="16" ry="29" fill="url(#rim)"/>
+        <ellipse cx="663" cy="296" rx="16" ry="29" fill="url(#rim)"/>
+        <path class="trim" d="m205 323-61 16 24 31 72 9h320l72-9 24-31-61-16z"/>
+        <path class="body" d="M240 157 270 94q9-22 36-29 94-23 188 0 27 7 36 29l30 63q34 9 54 43l37 72q13 28-5 50l-50 26-51 4H255l-51-4-50-26q-18-22-5-50l37-72q20-34 54-43z"/>
+        <path class="glass" d="m269 105 21-25q8-10 22-14 88-20 176 0 14 4 22 14l21 25-27 52H296z"/>
+        <path d="m400 69 1 91" fill="none" stroke="#a9dce0" stroke-width="3" opacity=".7"/>
+        <path class="body" d="m250 165 150-10 150 10 42 33-84 6-84-12-24-9-24 9-84 12-84-6z"/>
+        <path d="m374 160 14 1-45 166h-22zm38 1 14-1 53 166h-23z" fill="url(#teal)" opacity=".95"/>
+        <path class="trim" d="m290 211q110-28 220 0l37 100q-147 47-294 0z"/>
+        <path d="M305 224q95-24 190 0l30 76q-125 34-250 0z" fill="#0a1115" stroke="#6b8288" stroke-width="2"/>
+        <g stroke="#82969b" stroke-width="5" opacity=".9">
+          <path d="m330 222 16 91m20-95 10 99m24-101 3 102m31-102-3 102m34-100-10 99m34-95-16 91"/>
+        </g>
+        <circle cx="400" cy="263" r="28" fill="#172126" stroke="#c6d9da" stroke-width="3"/>
+        <path d="m400 239 4 21 17-13-14 19 18 10-23-4-2 23-7-22-20 8 16-16-18-13 22 7z" fill="#e4f1ef"/>
+        <path class="body" d="m171 231 42-31 61 10-22 26-62 17zm458 0-42-31-61 10 22 26 62 17z"/>
+        <path d="m180 216 85 12-26 20-73-13zm440 0-85 12 26 20 73-13z" fill="url(#glass)" stroke="#c3f4f0" stroke-width="2"/>
+        <path d="m187 220 50 7-16 10-44-7zm426 0-50 7 16 10 44-7z" fill="#d9ffff"/>
+        <path class="trim" d="m198 319 91-16 17 26-105 17-29-11zm404 0-91-16-17 26 105 17 29-11z"/>
+        <path class="trim" d="m194 353 89 6 14 19-122-7-22-15zm412 0-89 6-14 19 122-7 22-15z"/>
+        <path class="highlight" d="m275 169 65-8m-121 28 87 7m219-7 87-7m-87 30 55-5"/>
+        <path d="m300 112 100 8 100-8-16 39-84 7-84-7z" fill="#53676f" opacity=".62"/>
+        <path d="m270 340 30 8m230-8-30 8" stroke="#37d8cb" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-tag">01 / Знакомство</p>
+          <h2>Два мира. <em>Один характер.</em></h2>
+        </div>
+        <div class="about-grid">
+          <article class="glass-card about-main">
+            <p class="big-line">Я Иоанн. Мне 18, и мне нравится всё, где важны концентрация, точность и желание становиться лучше.</p>
+            <p>За компьютером я катаю симуляторы и погружаюсь в мир гонок. А теперь готовлюсь к следующему большому шагу — хочу поступить на врача-стоматолога.</p>
+          </article>
+          <aside class="glass-card" aria-label="Факты обо мне">
+            <div class="fact"><span>Имя</span><strong>Иоанн</strong></div>
+            <div class="fact"><span>Возраст</span><strong>18 лет</strong></div>
+            <div class="fact"><span>Увлечение</span><strong>Гонки · симрейсинг</strong></div>
+            <div class="fact"><span>Цель</span><strong>Стоматология</strong></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="interests" id="interests">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-tag">02 / Мои интересы</p>
+          <h2>От виртуальной трассы <em>до будущей практики.</em></h2>
+        </div>
+        <div class="cards">
+          <article class="glass-card interest-card">
+            <span class="card-index">01 — СЕЙЧАС</span>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5V3.5M9.8 13.2l-5.3 3.1M14.2 13.2l5.3 3.1"/></svg>
+            </div>
+            <h3>Симрейсинг</h3>
+            <p>Катаю гоночные симуляторы на компьютере. Люблю сам процесс: ловить ритм, держать траекторию и снова пробовать лучше.</p>
+            <div class="track-strip">Моя зона полного фокуса</div>
+          </article>
+          <article class="glass-card interest-card">
+            <span class="card-index">02 — ВПЕРЕДИ</span>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21s7-3.8 7-10V5l-7-2-7 2v6c0 6.2 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Стоматология</h3>
+            <p>Собираюсь поступать на врача-стоматолога. Хочу освоить профессию, где знания, внимательность и точная работа действительно важны.</p>
+            <div class="track-strip">Следующая большая цель</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="future">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-tag">03 / Впереди</p>
+          <h2>Новый этап. <em>Тот же настрой.</em></h2>
+        </div>
+        <div class="roadmap">
+          <div class="roadmap-block">
+            <small>Сегодня</small>
+            <h3>Готовлюсь к поступлению</h3>
+            <p>Шаг за шагом двигаюсь к цели стать врачом-стоматологом.</p>
+          </div>
+          <div class="roadmap-arrow" aria-hidden="true">→</div>
+          <div class="roadmap-block">
+            <small>Дальше</small>
+            <h3>Учиться и расти</h3>
+            <p>Осваивать профессию и превращать интерес к точности в настоящее дело.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="end-card">
+          <div>
+            <p class="section-tag">Рад знакомству</p>
+            <h2>Моя гонка <em>только начинается.</em></h2>
+            <p>Спасибо, что заглянул на мою страницу.</p>
+          </div>
+          <a class="button primary" href="#top">Наверх <span aria-hidden="true">&nbsp;↑</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <strong>Иоанн</strong>
+      <span>Скорость в увлечениях. Точность в планах.</span>
+      <span>© 2026</span>
+    </div>
+  </footer>
+</body>
+</html>
