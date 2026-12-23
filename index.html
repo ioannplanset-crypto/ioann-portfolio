@@ -106,19 +106,13 @@
     .stat span { color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
     .hero-car {
       position: absolute; z-index: 1; right: 5%; top: 54%;
-      width: min(58vw, 700px); aspect-ratio: 16 / 9;
+      width: min(58vw, 700px); height: auto;
       transform: translateY(-50%) rotate(-4deg);
-      background: url("https://ioannplanset-crypto.github.io/ioann-portfolio/Pasted%20Image.png") center / 100% 100% no-repeat;
-      clip-path: polygon(30% 13%, 68% 14%, 71% 21%, 77% 23%, 82% 30%, 87% 38%, 92% 50%, 95% 66%, 94% 82%, 90% 88%, 84% 88%, 82% 93%, 18% 93%, 16% 88%, 10% 87%, 7% 81%, 7% 62%, 9% 48%, 14% 36%, 18% 30%, 23% 24%, 29% 21%);
-      filter: hue-rotate(105deg) saturate(1.22) contrast(1.06) drop-shadow(0 26px 35px rgba(0,0,0,.72)) drop-shadow(0 0 42px rgba(40,211,198,.2));
+      filter: drop-shadow(0 26px 35px rgba(0,0,0,.72)) drop-shadow(0 0 42px rgba(40,211,198,.2));
       pointer-events: none;
     }
     .hero-car-vector { display: none; }
-    .hero-car .tire { fill: url(#tire); stroke: #68757b; stroke-width: 2; }
-    .hero-car .body { fill: url(#paint); stroke: #d3f0ef; stroke-width: 2; }
-    .hero-car .glass { fill: url(#glass); stroke: #b5e8e4; stroke-width: 2; }
-    .hero-car .trim { fill: url(#carbon); stroke: #647a80; stroke-width: 2; }
-    .hero-car .highlight { fill: none; stroke: #e4ffff; stroke-width: 3; opacity: .68; }
+    .hero-car .car-photo { filter: hue-rotate(105deg) saturate(1.22) contrast(1.06); }
 
     section { padding: 100px 0; scroll-margin-top: 28px; }
     .section-head { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: start; margin-bottom: 42px; }
@@ -320,7 +314,14 @@
         <path d="m300 112 100 8 100-8-16 39-84 7-84-7z" fill="#53676f" opacity=".62"/>
         <path d="m270 340 30 8m230-8-30 8" stroke="#37d8cb" stroke-width="5" stroke-linecap="round"/>
       </svg>
-      <div class="hero-car" role="img" aria-label="Фотография Mercedes-AMG GT3 спереди"></div>
+      <svg class="hero-car" viewBox="0 0 480 270" role="img" aria-label="Фотография Mercedes-AMG GT3 спереди">
+        <defs>
+          <clipPath id="gt3-outline">
+            <path d="M145 38 C192 34 286 35 329 42 L336 56 C346 58 353 63 360 68 L374 66 L380 72 L373 81 C404 84 427 106 439 133 C448 155 452 185 451 211 L447 226 C443 237 431 242 414 242 L399 239 L390 250 L83 250 L73 241 L49 238 C38 235 34 225 34 212 L35 174 C35 151 42 131 53 114 C65 96 81 83 101 76 L112 72 L108 66 L114 61 L130 65 L141 58 Z"/>
+          </clipPath>
+        </defs>
+        <image class="car-photo" href="https://ioannplanset-crypto.github.io/ioann-portfolio/Pasted%20Image.png" x="0" y="0" width="480" height="270" preserveAspectRatio="none" clip-path="url(#gt3-outline)"/>
+      </svg>
     </section>
 
     <section id="about">
